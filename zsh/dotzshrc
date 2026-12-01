@@ -73,6 +73,16 @@ clipipe() {
 
 alias rp='realpath'
 
+# Layers private work settings (autoMode etc.) over ~/.claude/settings.json when present.
+claude() {
+  local work_settings="${WORK_DOTFILES_DIR:-$HOME/dotfiles-work}/claude/settings.json"
+  if [[ -f $work_settings ]]; then
+    command claude --settings "$work_settings" "$@"
+  else
+    command claude "$@"
+  fi
+}
+
 # Cross-layer keybinding cheatsheet for the WezTerm/tmux/nvim stack.
 # `keys --full` appends each layer's own live dump.
 alias keys='~/dotfiles/scripts/keys.sh'
