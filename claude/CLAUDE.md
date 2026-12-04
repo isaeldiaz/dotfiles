@@ -25,6 +25,11 @@ for hardware, same area and timing), write the one that is easier to read. Give
 intermediate values names instead of packing them into one long expression.
 Compactness alone is not a reason to choose a form.
 
+## Markdown file references
+
+Never write a bare `name.md` in prose; viewers open it as a web domain. Use a
+relative link, or backticks if it cannot be linked.
+
 ## Reports are self-contained
 
 A report must be understandable on its own. References exist to verify a claim,
