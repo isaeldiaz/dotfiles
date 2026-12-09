@@ -51,6 +51,16 @@ Before delivering, re-read each paragraph as a reader who has none of the
 sources open. Every term or figure they could not explain back gets defined or
 qualified in place.
 
+**Interactive reports** (HTML pages, artifacts) add hover notes for a reader
+who has not read the underlying study. Every control, button, slider label,
+axis title, legend entry, table header and chart mark that names a concept
+gets a short note (one to three sentences) saying what it is, its unit and
+baseline, and where its value or range comes from. Mark elements that carry
+a note visibly (e.g. a dotted underline), show the note on hover, tap and
+keyboard focus, and say once near the top that the notes exist. A note whose
+subject changes with the page's state (a slider that means something else per
+use case) changes with it.
+
 ## Weighing sources
 
 Trust a claim according to where it comes from and how it was obtained. Never pass on a
