@@ -8,9 +8,9 @@ Run this from the repository root.
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1
 ```
 
-This creates two per-user desktop shortcuts. **Ctrl+Alt+F10** selects General and **Ctrl+Shift+N** selects Norsk. Rerun the installer after moving the checkout. This installer is independent of the repository's Bash bootstrap.
+This creates two per-user desktop shortcuts. **Ctrl+F10** selects General and **Ctrl+Shift+N** selects Norsk. Rerun the installer after moving the checkout. This installer is independent of the repository's Bash bootstrap.
 
-Choose a different shortcut key or starting profile for the general shortcut.
+Choose a different shortcut key or starting profile for the general shortcut. Other custom keys use **Ctrl+Alt**.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -HotkeyKey F11 -Profile english
@@ -24,7 +24,7 @@ powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install.ps1 -Uni
 
 ## Use
 
-1. Press **Ctrl+Shift+N** for Norsk or **Ctrl+Alt+F10** for General. Enter adds a line. Use **Alt+P** to change profiles.
+1. Press **Ctrl+Shift+N** for Norsk or **Ctrl+F10** for General. Enter adds a line. Use **Alt+P** to change profiles.
 2. Press **Ctrl+Enter** to send the combined prompt to `codex exec --ephemeral` in a terminal. The terminal stays open to show the answer. Escape cancels and blank input leaves the dialog open.
 3. For ChatGPT instead, select **Use browser**, then press **Ctrl+Enter** to copy and open Temporary Chat. Check for the **Temporary** label before pasting with **Ctrl+V** and sending. [OpenAI Temporary Chat help](https://help.openai.com/en/articles/8914046-temporary-chat-in-chatgpt)
 

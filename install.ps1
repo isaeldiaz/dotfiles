@@ -15,8 +15,9 @@ if (-not $desktop -or -not (Test-Path -LiteralPath $desktop -PathType Container)
 
 $description = 'ChatGPT Prompt Launcher (dotfiles)'
 $key = $HotkeyKey.ToUpperInvariant()
+$hotkey = if ($key -eq 'F10') { 'Ctrl+F10' } else { "Ctrl+Alt+$key" }
 $shortcuts = @(
-    @{ Name = 'ChatGPT Prompt Launcher'; Hotkey = "Ctrl+Alt+$key"; Profile = $Profile; Mode = $Mode }
+    @{ Name = 'ChatGPT Prompt Launcher'; Hotkey = $hotkey; Profile = $Profile; Mode = $Mode }
     @{ Name = 'ChatGPT Prompt Launcher - Norsk'; Hotkey = 'Ctrl+Shift+N'; Profile = 'norsk'; Mode = 'Codex' }
 )
 $shell = New-Object -ComObject WScript.Shell
