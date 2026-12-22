@@ -49,6 +49,8 @@ The lenses:
 
 1. **Correctness vs. intent** — does the code actually do the stated thing? Hunt for wrong conditions, off-by-one, unhandled errors, null/empty/zero cases, wrong types, resource leaks, concurrency and ordering bugs, and behaviour that changed for existing callers.
 2. **Simplicity** — is this the smallest code that solves the problem? Hunt for abstraction with one user, options nobody asked for, hand-rolled versions of something already in the repo or the stdlib, dead code, redundant state, and control flow that needs a second read to follow.
+   - Readability: report code a reader must work out step by step: nested or chained conditionals, long expressions whose parts need names, several effects packed into one statement. The scenario is what a reader would get wrong. Give the clearer form, and check that it behaves the same at no extra cost (speed, memory, area, timing).
+   - Reuse: a value that another module already computes from the same inputs counts as existing code, even if it is one line or has to be passed in. Name the module and what passing it would cost.
    - Every new input, parameter or function argument: list every instance or call site (grep the repo) and what it passes. Flag it when every non-test caller passes the same value, or a value the callee already has (a parameter, a constant, another input). A test bench driving it is not a user.
 3. **Comments and naming** — do the comments earn their place? Flag comments that restate the code, stale comments, jargon where a plain word works, missing "why" on anything non-obvious, and names that mislead.
 4. **Blast radius** — what else should have changed and did not? Callers, tests, error messages, config, docs, migrations, build files.
@@ -73,6 +75,8 @@ Give every agent this, filled in for its lens. State the intent *and where it ca
 > - Every finding needs a `file:line`, one sentence saying what is wrong, and a concrete scenario where it bites (specific inputs or state → what goes wrong). If you cannot write the scenario, drop the finding.
 > - Every claim must be backed by code, a commit, ticket text, or reference documentation. Cite which. Do not assert intent, history, or requirements that you cannot point to. Guessing is worse than saying "not recorded".
 > - No style nits, no formatting, no "consider maybe". No praise.
+> - Code that needs a second read is a finding, not a style nit.
+> - "The existing code does the same" does not clear a finding. Report it, and cite the existing code too.
 > - Do not edit any file. Review only.
 > - If your lens turns up nothing, say so plainly and list what you checked. An empty report is a valid result.
 >
@@ -87,7 +91,9 @@ Findings from a fresh-context agent are leads, not truth. For each one:
 - Open the code and confirm it. Drop anything you cannot confirm.
 - Check its backing. If the agent asserted intent or a requirement, confirm it against the commit or the ticket. Drop it if the source does not say that.
 - Drop duplicates across agents; rewrite each finding you keep in your own words, one sentence. Never paste an agent's wording into the report.
-- Drop anything that is a matter of taste.
+- Drop anything that is a matter of taste. Code that needs a second read is not taste.
+- Do not drop or excuse a finding because existing code does the same. Keep it, name the older code, and let me decide whether to fix one, both or neither.
+- List every confirmed finding you leave out under "Left out" in the report, with the reason.
 
 A short report of real problems beats a long one padded with maybes.
 
@@ -111,6 +117,9 @@ Intent per <commit sha | TICKET-123 | not stated>: <one line>
 
 ### Nitpicks
 ...
+
+### Left out
+<one line per confirmed finding not listed above, with the reason; omit if none>
 
 ### Checked and clean
 <one line per area that held up>
