@@ -14,6 +14,24 @@ case $OSTYPE in msys* | cygwin*) exit 0 ;; esac
 state=$1
 [ "$state" = waiting ] || state=
 
+# Hook input JSON (stdin); field NAME prints a top-level string field.
+input=
+[ -t 0 ] || input=$(cat)
+field() { printf %s "$input" | sed -n "s/.*\"$1\" *: *\"\([^\"]*\)\".*/\1/p" | head -1; }
+
+# Claude ends its turn after starting a background job and resumes on its own
+# when the job ends: not waiting on you. A job is running if the transcript has
+# its backgroundTaskId but no <task-notification> for it yet.
+if [ -n "$state" ]; then
+   transcript=$(field transcript_path)
+   if { [ "$(field hook_event_name)" = Stop ] || [ "$(field notification_type)" = idle_prompt ]; } &&
+      [ -f "$transcript" ]; then
+      started=$(grep -o '"backgroundTaskId":"[^"]*"' "$transcript" | cut -d'"' -f4 | sort -u)
+      ended=$(grep -o '<task-id>[^<]*</task-id>' "$transcript" | sed 's/<[^>]*>//g' | sort -u)
+      [ -n "$(comm -23 <(printf '%s\n' "$started") <(printf '%s\n' "$ended") | grep .)" ] && state=
+   fi
+fi
+
 # Find the agent's terminal: hooks may run without a controlling tty, so walk up
 # the process tree to the first ancestor that has one.
 tty=
