@@ -5,9 +5,8 @@
 # or without tmux (needs allow-passthrough all, see tmux/tmux.conf). Not on
 # Windows: hooks there have no terminal, and ConPTY drops the sequence.
 #
-# Usage: agent-state.sh waiting|clear (wired up in claude/settings.json).
-# Codex, ~/.codex/hooks.json: PermissionRequest and Stop -> waiting;
-# UserPromptSubmit, PostToolUse and SessionEnd -> clear (approve with /hooks).
+# Usage: agent-state.sh waiting|clear (wired up in claude/settings.json and
+# codex/hooks.json).
 # The tmux window also gets @agent_state, for use in window-status-format.
 
 case $OSTYPE in msys* | cygwin*) exit 0 ;; esac

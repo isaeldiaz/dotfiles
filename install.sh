@@ -116,3 +116,10 @@ for skills_dir in "$DOTFILES_DIR/claude/skills" "$WORK_DOTFILES_DIR/claude/skill
     ln -sfn "${d%/}" "$HOME/.claude/skills/$(basename "$d")"
   done
 done
+
+########## CODEX ##########
+# Only hooks.json: config.toml is rewritten by Codex and holds machine-specific state.
+# Its hook commands reuse the scripts in ~/.claude/hooks; approve them in Codex with /hooks.
+mkdir -p "$HOME/.codex"
+{ [ -e "$HOME/.codex/hooks.json" ] || [ -L "$HOME/.codex/hooks.json" ]; } && mv "$HOME/.codex/hooks.json" "$HOME/.codex/hooks.json.backup"
+ln -s "$DOTFILES_DIR/codex/hooks.json" "$HOME/.codex/hooks.json"

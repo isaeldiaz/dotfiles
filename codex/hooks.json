@@ -1,0 +1,33 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"Before your first reply to the user this session, invoke the noverbose skill (Skill tool, skill name: noverbose) and follow it for the whole session - minimal prose in chat and in documents.\"}}'"
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/restore-handoff.sh" }]
+      }
+    ],
+    "PermissionRequest": [
+      { "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/agent-state.sh waiting 2>/dev/null || true" }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/agent-state.sh waiting 2>/dev/null || true" }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/agent-state.sh clear 2>/dev/null || true" }] }
+    ],
+    "PostToolUse": [
+      { "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/agent-state.sh clear 2>/dev/null || true" }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/agent-state.sh clear 2>/dev/null || true" }] }
+    ]
+  }
+}
