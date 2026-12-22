@@ -29,6 +29,21 @@
           }
         ]
       }
+    ],
+    "Notification": [
+      { "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/agent-state.sh waiting 2>/dev/null || true" }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/agent-state.sh waiting 2>/dev/null || true" }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/agent-state.sh clear 2>/dev/null || true" }] }
+    ],
+    "PostToolUse": [
+      { "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/agent-state.sh clear 2>/dev/null || true" }] }
+    ],
+    "SessionEnd": [
+      { "hooks": [{ "type": "command", "command": "bash ~/.claude/hooks/agent-state.sh clear 2>/dev/null || true" }] }
     ]
   },
   "enableWorkflows": false,
